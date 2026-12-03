@@ -1,5 +1,7 @@
 # Code scanning and security hardening
 
+Applies from **0.3.2** (PyPI `pentest-agent`).
+
 ScopeGuard is a security tool, so its own code is held to the same standard it applies to others.
 The repository runs **GitHub code scanning (CodeQL)** and **secret scanning**. Alerts are fixed in the
 code, not dismissed. This page lists the rules that keep them fixed: follow them when you change the
@@ -39,6 +41,7 @@ go to the server log (`LOG_FILE`) and the scan's audit record:
 | The run crashed | `Run crashed (internal error, see the server log).` and a hint to resume (close code `1011`) |
 | The scan engine could not start | `The scan engine could not start (see the server log).` (close code `1011`) |
 | A bad first WebSocket message | `Invalid initial message: not valid JSON` / `expected a JSON object` / `could not be read` (close code `4400`) |
+| An MCP / A2A scan crashed | `get_scan` status `failed` with `error`, or A2A state `FAILED`, says `the scan crashed (internal error, see the server log); start it again` (`scan_service.CRASH_MESSAGE`) |
 
 The full list of close codes is in [`docs/WEBSOCKET.md`](https://github.com/PriyojitComputerVision/ScannerAgent/blob/main/docs/WEBSOCKET.md), section 7.
 
