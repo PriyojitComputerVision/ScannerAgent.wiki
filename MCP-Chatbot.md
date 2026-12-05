@@ -30,7 +30,9 @@ flowchart LR
 
 | Light | Meaning |
 | --- | --- |
-| **Red** | The scanner is starting, restarting or stopped; MCP is switched off; or a required tool is not active. |
+| **Red: starting** | The scanner has not answered yet (first start). |
+| **Red: reconnecting, please wait** | MCP was green and the scanner stopped answering: it is restarting with a new allowlist, or the connection dropped. The chatbot keeps trying every few seconds. |
+| **Red: not available / switched off** | The scanner does not serve MCP, MCP is switched off, or a required tool is not active. |
 | **Green** | The scanner's MCP answered and every required tool is active. The chat uses the tools now. |
 
 The chatbot checks the scanner every `CHATBOT_MCP_CHECK_SECONDS` (3 s). Click the light for the
@@ -43,7 +45,7 @@ You can type at any time. While MCP is red:
 | You ask | Answer |
 | --- | --- |
 | An ordinary question ("hello", "what is the capital of France?", how the page works) | A normal answer from an assistant with **no tools**. |
-| Anything about a scan: a website link, URL, host name or IP address, code in any form (pasted code, snippets, file names, archives), a git or repository link, or scan words (scan, pentest, vulnerability, findings, report, OWASP, XSS ...) | The fixed answer *"... I cannot process this request now. Ask again once the MCP status at the top of the page turns green."* The model is **not called**. |
+| Anything about a scan: a website link, URL, host name or IP address, code in any form (pasted code, snippets, file names, archives), a git or repository link, or scan words (scan, pentest, vulnerability, findings, report, OWASP, XSS ...) | The fixed answer *"... I cannot process this request now. Ask again once the MCP status at the top of the page turns green."* While **reconnecting** it starts with *"Please wait while we reconnect to the scanner."* The model is **not called**. |
 
 Two layers keep scan requests out while MCP is down:
 
@@ -80,16 +82,18 @@ The **Allowed targets** bar lists the hosts the scanner may scan (the scanner's
 still starting:
 
 - the list is saved at once, and the page and the message box stay usable;
-- as soon as the scanner is up it restarts **once** with the new list (the light turns red for
-  that restart, then green).
+- as soon as the scanner is up it restarts **once** with the new list (the light shows
+  *reconnecting: please wait* for that restart, then green).
 
-Once the scanner is up, a change restarts it right away; during that restart the page is locked
-and every tab shows why.
+Once the scanner is up, a change restarts it right away; during that restart the page is locked,
+every tab shows why, and the chat note says *"please wait while we reconnect to the scanner"*:
+it is a planned restart, not a failure.
 
 ## Troubleshooting
 
 | You see | Do this |
 | --- | --- |
+| The light says "reconnecting: please wait" | The scanner is restarting (for example after you changed Allowed targets) or the connection dropped. Wait: it turns green on its own. |
 | The light stays red with "not answering" | The scanner is still starting (Kubernetes bring-up takes up to `K8S_STARTUP_WAIT_SECONDS`). Its log: `data/logs/chatbot-scanner.log`. See [Kubernetes sandbox: start and stop](Kubernetes-Sandbox-Lifecycle). |
 | The light is red and names a tool | A required tool is switched off or the scanner does not offer it: switch it on in the MCP panel, or check `MCP_DISABLED_TOOLS`. |
 | Every message gets "cannot process" | MCP is red and the message is about a scan, or no LLM is configured. |
