@@ -11,7 +11,20 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.6 (latest)
+## 0.3.7 (latest)
+
+**MCP chatbot: "please wait while we reconnect"** ([details](MCP-Chatbot))
+- Once MCP has been green, a scanner that stops answering (restarting after you add a host on the
+  Allowed targets bar, or a dropped connection) shows **reconnecting: please wait** instead of
+  "not available". The chat note says "please wait while we reconnect to the scanner." (not an
+  error), and a scan request gets "Please wait while we reconnect to the scanner. I cannot process
+  this request now; ask again once the MCP status at the top of the page turns green." It keeps
+  trying and turns green on its own.
+- While MCP is down, the note no longer says the chat cannot process requests: scan requests wait,
+  other questions are still answered.
+- README: the chatbot section, `scopeguard-pycheck`, the latest release and the Python version policy.
+
+## 0.3.6
 
 **MCP chatbot** ([details](MCP-Chatbot))
 - Starts at once without waiting for the scanner; the MCP light is red until the scanner's MCP
