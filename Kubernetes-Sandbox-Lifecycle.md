@@ -4,7 +4,7 @@ Source code is unpacked and analysed only inside a sandbox: a **Kubernetes Job**
 [kind](https://kind.sigs.k8s.io/) cluster when one is available, otherwise the **Python process
 sandbox**. This page explains what `pentest-agent` does with the cluster when it starts and when it
 stops, and how it repairs the two problems that most often keep a local cluster from coming up
-(from **0.3.6**). Setup from scratch: `k8s/README.md` in the repository.
+(from **0.3.6**, PyPI `pentest-agent`). Setup from scratch: `k8s/README.md` in the repository.
 
 No Kubernetes is needed to use ScopeGuard: without a usable cluster, scans always fall back to the
 Python process sandbox.

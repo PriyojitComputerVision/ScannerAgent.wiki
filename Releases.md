@@ -1,0 +1,58 @@
+# Releases
+
+ScopeGuard is published on PyPI as [`pentest-agent`](https://pypi.org/project/pentest-agent/).
+Every release is a GitHub release `vX.Y.Z` on `main`; publishing it runs the tests, the
+`scopeguard --simulate` self-test on Python 3.12, 3.13 and 3.14, and uploads to PyPI.
+
+```bash
+pip install -U pentest-agent        # Python 3.12, 3.13 or 3.14
+scopeguard-pycheck                  # is this Python supported?
+```
+
+Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
+
+## 0.3.6 (latest)
+
+**MCP chatbot** ([details](MCP-Chatbot))
+- Starts at once without waiting for the scanner; the MCP light is red until the scanner's MCP
+  answers, then green. MCP only (no A2A in the chatbot).
+- Every MCP tool can be switched on or off from the page; if a required tool (`scan_policy`,
+  `start_scan`, `watch_scan` by default) is off or missing, MCP as a whole is red.
+- While MCP is down, ordinary questions are still answered; anything about a scan (website links,
+  code in any form, git links) gets "I cannot process this request now" without a model call.
+- Hosts added on the Allowed targets bar while the scanner is starting are kept and applied once it
+  is up.
+
+**Kubernetes sandbox** ([details](Kubernetes-Sandbox-Lifecycle))
+- Ctrl+C closes it at once: running kubectl / kind / docker commands end, the server's Jobs are
+  deleted, a half-made cluster is removed, and the kind node is stopped unless another ScopeGuard
+  server still uses it.
+- Bring-up repairs itself: the kubeconfig follows the kind node's new API port after a restart, and
+  a node left by an interrupted `kind create` is recreated instead of waited on.
+
+**Python version policy** ([details](Python-Versions))
+- `scopeguard-pycheck`: 3.12, 3.13 and 3.14 are supported; 3.15 and later are work in progress
+  (contributions welcome); 3.11 and earlier are not accepted for further development.
+
+## 0.3.5
+
+- **No LLM, per server or per scan:** a console switch, a scan-form toggle and `use_llm: false`
+  over MCP and A2A run every step on its deterministic fallback; one daily call count is shared by
+  the console, MCP, A2A and the chatbot.
+- **Scan time in every report:** started at, ended at and total span (UTC).
+- **Bot protection reported, not scanned:** a Vercel or Cloudflare challenge is named in a red flag
+  with how to let the scanner in; it is never solved or evaded.
+- **Fewer false positives:** one finding per JavaScript issue and line, "No security.txt" only when
+  the site really answered.
+- **PostgreSQL checkpoint store** ([details](Checkpoint-Storage)): `pip install "pentest-agent[postgres]"`.
+- **DNS rebinding:** one checked endpoint per host for the whole scan.
+
+## Earlier
+
+| Version | Highlights |
+| --- | --- |
+| 0.3.4 | Runs on Python 3.12, 3.13 and 3.14. |
+| 0.3.3 | Opt-in CodeQL in the code check. |
+| 0.3.2 | Hardening from GitHub code scanning ([details](Code-Scanning-and-Security-Hardening)). |
+| 0.3.0 – 0.3.1 | HTTPS that adapts to the machine, your own certificate, no credentials in cleartext (CWE-319), the operating system's trust store. |
+| 0.2.0 | Groq or OpenRouter with daily caps, a prompt-injection guard, roles and attributes checked on every tool call. |

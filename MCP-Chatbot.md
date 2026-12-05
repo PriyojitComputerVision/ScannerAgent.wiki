@@ -3,7 +3,7 @@
 The MCP chatbot (`chatbots/`) is a chat page for the scanner. You ask in plain words, the chatbot
 calls the scanner's MCP tools, and you approve every scan in a card before anything is sent. This
 page describes how the chatbot behaves while the scanner is starting, stopped or partly down
-(from **0.3.6**).
+(from **0.3.6**, PyPI `pentest-agent`).
 
 Start it with one command (it starts the scanner, `pentest-agent`, itself):
 

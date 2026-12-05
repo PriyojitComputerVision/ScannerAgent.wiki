@@ -1,5 +1,7 @@
 Welcome to the ScannerAgent wiki!
 
+Latest release: **0.3.6** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
+
 ## Pages
 
 - [Code scanning and security hardening](Code-Scanning-and-Security-Hardening): the rules that keep CodeQL and secret-scanning alerts fixed
@@ -7,3 +9,4 @@ Welcome to the ScannerAgent wiki!
 - [MCP chatbot: status light, tool switches and chat while MCP is down](MCP-Chatbot): what the chat page does while the scanner starts, how to switch tools off, and why scan requests wait for a green light
 - [Kubernetes sandbox: start and stop](Kubernetes-Sandbox-Lifecycle): what the server does with the local kind cluster at start and at Ctrl+C, and the two problems it repairs on its own
 - [Supported Python versions](Python-Versions): 3.12 to 3.14 supported, 3.15+ work in progress, `scopeguard-pycheck`
+- [Releases](Releases): what each version added, newest first

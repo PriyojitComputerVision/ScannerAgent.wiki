@@ -105,4 +105,4 @@ without noticing.
 Its real-database test runs when `SCOPEGUARD_TEST_POSTGRES_URL` is set. CI's **postgres** job runs it on
 every pull request against a throwaway PostgreSQL container.
 
-Applies from the release after **0.3.4**.
+Applies from **0.3.5** (PyPI `pentest-agent`; install the extra with `pip install "pentest-agent[postgres]"`).
