@@ -4,3 +4,6 @@ Welcome to the ScannerAgent wiki!
 
 - [Code scanning and security hardening](Code-Scanning-and-Security-Hardening): the rules that keep CodeQL and secret-scanning alerts fixed
 - [Checkpoint storage: PostgreSQL, SQLite or memory](Checkpoint-Storage): where scans are saved for pause, resume and crash recovery, and how to use PostgreSQL
+- [MCP chatbot: status light, tool switches and chat while MCP is down](MCP-Chatbot): what the chat page does while the scanner starts, how to switch tools off, and why scan requests wait for a green light
+- [Kubernetes sandbox: start and stop](Kubernetes-Sandbox-Lifecycle): what the server does with the local kind cluster at start and at Ctrl+C, and the two problems it repairs on its own
+- [Supported Python versions](Python-Versions): 3.12 to 3.14 supported, 3.15+ work in progress, `scopeguard-pycheck`
