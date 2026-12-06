@@ -99,6 +99,22 @@ it is a planned restart, not a failure.
 | Every message gets "cannot process" | MCP is red and the message is about a scan, or no LLM is configured. |
 | The light was red in a background tab | Polling pauses while the tab is hidden; it updates as soon as you switch back. |
 
+## Sign in or create an account (next release)
+
+With user accounts, the chat page opens on a sign-in card with two tabs:
+
+- **Sign in:** your user name or e-mail and password, then the MFA code if MFA is on. Only approved
+  accounts with the `mcp_user` or `admin` role get in. The operator's launch link still works.
+- **Create account** (shown only when the scanner takes new accounts): user name, optional e-mail
+  (you get a mail when you are approved), and the password twice. The page shows the scanner's
+  minimum password length.
+
+A new account is always **pending**: nobody is signed in until an admin approves it. The admins'
+notice says it was asked for on the MCP chat page. Ask for the `mcp_user` role, because the chat
+needs it. The page server passes the password to the scanner and never stores or logs it. Every
+request comes from the page server's one address, so one chat page can ask for at most 5 accounts
+an hour.
+
 ## Your profile on the chat page (next release)
 
 With user accounts, the **person symbol** next to your name opens your profile. It shows today's

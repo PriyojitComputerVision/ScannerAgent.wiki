@@ -16,6 +16,8 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 **User accounts, admin panel and MFA** ([details](User-Accounts-and-Own-LLM-Key))
 - The console opens on sign-in / create account. New accounts wait for an admin's approval, and MFA
   (TOTP) is supported.
+- The MCP chat page has the same sign-in, plus a **Create account** tab (pending until approved,
+  marked as asked for on the chat page).
 - The first start asks for the first admin (or `SCOPEGUARD_ADMIN_*` without a terminal);
   `pentest-auth users create-admin` adds more admins.
 

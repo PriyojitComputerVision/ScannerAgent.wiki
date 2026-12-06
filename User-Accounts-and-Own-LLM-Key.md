@@ -7,7 +7,8 @@ without a daily limit.
 ## Sign in, sign up, approval
 
 With `ACCOUNTS_ENABLED=true`, the console (`pentest-agent`, `http://127.0.0.1:8765/`) opens on the
-**sign-in / create account** screen.
+**sign-in / create account** screen. The MCP chat page has the same two tabs (see
+[MCP Chatbot](MCP-Chatbot)); an account asked for there is marked as coming from the chat page.
 
 - **New accounts:** they wait as *pending* until an admin approves them with a role. The admins get
   an e-mail if SMTP is set, and the console's **Admin** button shows a count.
