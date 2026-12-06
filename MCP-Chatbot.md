@@ -3,7 +3,7 @@
 The MCP chatbot (`chatbots/`) is a chat page for the scanner. You ask in plain words, the chatbot
 calls the scanner's MCP tools, and you approve every scan in a card before anything is sent. This
 page describes how the chatbot behaves while the scanner is starting, stopped or partly down
-(from **0.3.6**, PyPI `pentest-agent`; the *reconnecting* state from **0.3.7**).
+(from **0.3.6**, PyPI `pentest-agent`; the *reconnecting* state from **0.3.7**; accounts, sign-up and the profile from **0.3.8**).
 
 Start it with one command (it starts the scanner, `pentest-agent`, itself):
 
@@ -99,7 +99,7 @@ it is a planned restart, not a failure.
 | Every message gets "cannot process" | MCP is red and the message is about a scan, or no LLM is configured. |
 | The light was red in a background tab | Polling pauses while the tab is hidden; it updates as soon as you switch back. |
 
-## Sign in or create an account (next release)
+## Sign in or create an account (from 0.3.8)
 
 With user accounts, the chat page opens on a sign-in card with two tabs:
 
@@ -115,7 +115,7 @@ needs it. The page server passes the password to the scanner and never stores or
 request comes from the page server's one address, so one chat page can ask for at most 5 accounts
 an hour.
 
-## Your profile on the chat page (next release)
+## Your profile on the chat page (from 0.3.8)
 
 With user accounts, the **person symbol** next to your name opens your profile. It shows today's
 allowances (chat messages, MCP scans, scans on your own key), your **My LLM key** settings

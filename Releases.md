@@ -11,7 +11,7 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## Unreleased (next version; branch `feat/accounts-admin-mfa`)
+## 0.3.8 (latest)
 
 **User accounts, admin panel and MFA** ([details](User-Accounts-and-Own-LLM-Key))
 - The console opens on sign-in / create account. New accounts wait for an admin's approval, and MFA
@@ -35,7 +35,7 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 - Pages crawled counts only real pages (2xx, not a bot challenge).
 - The profile panels and the header are mobile-friendly.
 
-## 0.3.7 (latest)
+## 0.3.7
 
 **MCP chatbot: "please wait while we reconnect"** ([details](MCP-Chatbot))
 - Once MCP has been green, a scanner that stops answering (restarting after you add a host on the

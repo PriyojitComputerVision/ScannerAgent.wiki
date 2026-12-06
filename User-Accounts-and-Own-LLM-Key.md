@@ -1,6 +1,6 @@
 # User accounts and your own LLM key
 
-From the **next release** (not on PyPI yet; branch `feat/accounts-admin-mfa`), the scanner has user
+From **0.3.8** (`pip install -U pentest-agent`), the scanner has user
 accounts. Each user can bring their own Groq or OpenRouter key. With their own key, they scan
 without a daily limit.
 
@@ -124,7 +124,7 @@ Only the user changes it, in their profile. Agents leave the start tools' `llm_d
 
 ## Pages crawled: only real pages
 
-From the same release, **pages crawled** counts only real pages: answers with a 2xx status that are
+From 0.3.8, **pages crawled** counts only real pages: answers with a 2xx status that are
 not a bot-protection challenge. If recon finds 10 pages, the console, the report and `get_scan`
 show 10, not the cap.
 
