@@ -98,3 +98,15 @@ it is a planned restart, not a failure.
 | The light is red and names a tool | A required tool is switched off or the scanner does not offer it: switch it on in the MCP panel, or check `MCP_DISABLED_TOOLS`. |
 | Every message gets "cannot process" | MCP is red and the message is about a scan, or no LLM is configured. |
 | The light was red in a background tab | Polling pauses while the tab is hidden; it updates as soon as you switch back. |
+
+## Your profile on the chat page (next release)
+
+With user accounts, the **person symbol** next to your name opens your profile. It shows today's
+allowances (chat messages, MCP scans, scans on your own key), your **My LLM key** settings
+(provider, model, key; Test, Save and use, Delete) and your **LLM source**: *My key* or *System
+LLM*. These are the same settings as the console's profile, stored with your account.
+
+With *My key*, scans you approve in the chat run on your own key, with no daily scan limit. A
+single-use pass carries this from the page to the scanner; it never contains the key. Chat messages
+keep their own allowance. Details: [User accounts and your own LLM key](User-Accounts-and-Own-LLM-Key).
+

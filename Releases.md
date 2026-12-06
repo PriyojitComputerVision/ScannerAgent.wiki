@@ -11,6 +11,28 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
+## Unreleased (next version; branch `feat/accounts-admin-mfa`)
+
+**User accounts, admin panel and MFA** ([details](User-Accounts-and-Own-LLM-Key))
+- The console opens on sign-in / create account. New accounts wait for an admin's approval, and MFA
+  (TOTP) is supported.
+- The first start asks for the first admin (or `SCOPEGUARD_ADMIN_*` without a terminal);
+  `pentest-auth users create-admin` adds more admins.
+
+**Your own LLM key**
+- Profile (person icon): save a Groq or OpenRouter key and model, tested first and stored encrypted.
+- LLM source **My key** means no daily scan limit, on the console, MCP / A2A clients and the MCP
+  chat page. **System LLM** means the normal allowances, with today's count as it stands.
+- Stored as one row per account in `sg_llm_keys` (PostgreSQL), with `set_via` scanner / mcp / a2a.
+- MCP / A2A: `scan_policy.my_llm`.
+
+**Also**
+- The LLM call counter is kept per API-key hash in PostgreSQL, so a new key starts from 0.
+- The admin's LLM switch works while scans run; running scans keep their LLM.
+- `HTTP_MAX_ACTIVE` default is now 50.
+- Pages crawled counts only real pages (2xx, not a bot challenge).
+- The profile panels and the header are mobile-friendly.
+
 ## 0.3.7 (latest)
 
 **MCP chatbot: "please wait while we reconnect"** ([details](MCP-Chatbot))
