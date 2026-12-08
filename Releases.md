@@ -11,7 +11,20 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.8 (latest)
+## 0.3.9 (latest)
+
+**Stronger hashes** ([details](Code-Scanning-and-Security-Hardening))
+- MFA recovery codes are stored as salted scrypt hashes, like passwords, no longer as plain SHA-256.
+  Recovery codes made with 0.3.8 or earlier no longer work: make new ones in your profile. TOTP codes
+  and an admin MFA reset still work.
+- The LLM call counter identifies each API key by an scrypt fingerprint (never the key). After the
+  upgrade, today's count for each key starts again from 0 once.
+- The token between password and MFA code is checked in constant time and never hashed or stored outside memory.
+- Fixes GitHub code-scanning alerts `py/weak-sensitive-data-hashing`.
+- Dependency updates: fastapi 0.165.1, langgraph 1.2.25, langsmith 0.16.8, pycryptodome 4.7.0,
+  pydantic-settings 2.16.4.
+
+## 0.3.8
 
 **User accounts, admin panel and MFA** ([details](User-Accounts-and-Own-LLM-Key))
 - The console opens on sign-in / create account. New accounts wait for an admin's approval, and MFA

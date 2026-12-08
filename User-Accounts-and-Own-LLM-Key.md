@@ -14,7 +14,8 @@ With `ACCOUNTS_ENABLED=true`, the console (`pentest-agent`, `http://127.0.0.1:87
   an e-mail if SMTP is set, and the console's **Admin** button shows a count.
 - **Signing in:** use your user name or e-mail plus your password, then a 6-digit code if MFA is on.
 - **MFA:** turn it on in your profile. Scan the QR code with an authenticator app, then confirm one
-  code. You get recovery codes for when the app is lost.
+  code. You get recovery codes for when the app is lost, stored only as salted scrypt hashes (from
+  0.3.9; codes made with 0.3.8 no longer work, make new ones in your profile).
 - **Roles:**
   - `scanner`: console scans.
   - `mcp_user`: also the MCP chat page and MCP / A2A clients.

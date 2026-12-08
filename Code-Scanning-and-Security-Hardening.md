@@ -20,6 +20,7 @@ code, or the alerts come back.
 | Logging | Don't put `secret`, `password` or `token` in the name of a variable or function whose value is printed or logged; masking helpers are called `redact_*` (e.g. `ws_client.redact_secrets`) | `py/clear-text-logging-sensitive-data` |
 | Regular expressions | Write control-character sets as listed code points, not wide ranges | `py/overly-large-range` |
 | Tests | Check URLs and host names with `x.count(host)` (strings, lists) or `{host} <= x` (sets), never `host in x` | `py/incomplete-url-substring-sanitization` |
+| Hashing sensitive values | Passwords and short codes (recovery codes) get salted scrypt; a lookup fingerprint of a key gets scrypt with a fixed salt (cached); random high-entropy tokens are split into handle + secret and compared with `hmac.compare_digest`, not hashed. Never md5 / sha* / blake2 on them | `py/weak-sensitive-data-hashing` |
 | Test fixtures | Build values that look like real keys at runtime (`"AIza" + "..."`) | secret scanning |
 
 ## Error messages: `PublicError`
