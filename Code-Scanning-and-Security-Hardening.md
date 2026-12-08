@@ -53,7 +53,7 @@ The full list of close codes is in [`docs/WEBSOCKET.md`](https://github.com/Priy
 1. the name matches the report naming rule (`A-Z a-z 0-9 . _ -`, not starting with a dot), and
 2. a folder with that exact name is in the reports directory's own listing and is not a symlink.
 
-The file is then one of four fixed names: `report.html`, `report.md`, `report.json` or `report.docx`. The
+The file is then one of five fixed names: `report.html`, `report.pdf`, `report.md`, `report.json` or `report.docx`. The
 browser routes (`/reports/<name>/...`) and MCP/A2A `get_report` all use this lookup. Another user's report
 answers 404 exactly like a missing one, and `/reports/<name>` redirects only to a report you may read.
 
