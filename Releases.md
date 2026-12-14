@@ -11,7 +11,22 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.11 (latest)
+## 0.3.12 (latest)
+
+**SSO sign-in** ([details](SSO-Sign-In))
+- **Automatic SSO sign-in** through a form-based identity provider with a credential profile
+  (`--idp-host`): redirect, login form (also two-step), TOTP, SAML / OIDC relay pages. Consumer identity
+  providers (Google, Microsoft, GitHub, ...) are refused.
+- **Sign-in window**: the SSO pause opens the login page in Edge, Chrome or Playwright's Chromium and
+  captures the session once you are signed in. Console, MCP and A2A. Optional extra `browser`.
+- **Session proof**: a login form every visitor sees no longer rejects a session; the page the window
+  landed on proves it; an unproven session is a note naming the session cookie to take.
+- **Docker**: Playwright's Chromium in the image, `BROWSER_SIGN_IN_FORWARDED_DISPLAY` for a forwarded
+  Linux display; the image builds again (the k8s manifests were missing).
+- **semgrep** runs on Windows too (its Windows wheel); one "not installed" wording everywhere.
+- New optional dependency: `playwright` (extra `browser`).
+
+## 0.3.11
 
 **Security frameworks** ([details](Security-Frameworks))
 - Every finding lists the **OWASP ASVS 5.0.0** requirements it fails, and every report has an ASVS coverage
