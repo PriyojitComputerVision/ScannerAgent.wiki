@@ -11,7 +11,12 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.12 (latest)
+## 0.3.13 (latest)
+
+- The version lists in the repository (pyproject, README, LEGAL.md, NOTICE, third-party notices) for 0.3.12.
+  Same features as 0.3.12; no code changes.
+
+## 0.3.12
 
 **SSO sign-in** ([details](SSO-Sign-In))
 - **Automatic SSO sign-in** through a form-based identity provider with a credential profile
