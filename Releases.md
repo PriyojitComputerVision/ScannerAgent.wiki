@@ -11,7 +11,19 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.10 (latest)
+## 0.3.11 (latest)
+
+**Security frameworks** ([details](Security-Frameworks))
+- Every finding lists the **OWASP ASVS 5.0.0** requirements it fails, and every report has an ASVS coverage
+  section per level (L1/L2/L3: in ASVS, checked by this scan, with findings). "Checked" is never a pass.
+- A **security framework crosswalk** places each finding in OWASP Top 10:2025, WSTG 4.2, Proactive Controls
+  2024, the Cheat Sheet Series ("How to fix" links), NIST SP 800-53 Rev. 5, NIST CSF 2.0 and CIS Controls
+  v8.1. Prompt-injection findings add the OWASP LLM Top 10 (LLM01:2025) and AISVS 2.1.3.
+- Each report also gets scan-level notes for OWASP SAMM and MASVS, which don't describe single findings.
+- Shown in md/html/docx/pdf reports, report.json, MCP / A2A `get_scan` and the console.
+- No new dependencies.
+
+## 0.3.10
 
 **PDF report and the pytest check** ([details](PDF-Report-and-Pytest-Check))
 - Every scan also writes `report.pdf`: a cover with the ScopeGuard logo, the key facts and a severity

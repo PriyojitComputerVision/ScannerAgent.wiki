@@ -1,9 +1,10 @@
 Welcome to the ScannerAgent wiki!
 
-Latest release: **0.3.10** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
+Latest release: **0.3.11** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
 
 ## Pages
 
+- [Security frameworks: OWASP ASVS 5.0 and the crosswalk](Security-Frameworks): ASVS requirements and coverage per level, plus OWASP Top 10:2025, WSTG, Proactive Controls, cheat sheets, NIST, CIS, LLM Top 10 / AISVS per finding, SAMM and MASVS notes (from 0.3.11)
 - [PDF report and the pytest check](PDF-Report-and-Pytest-Check): the PDF report with the ScopeGuard logo, the author note in every report, and the code step's check for missing pytest tests (from 0.3.10)
 - [Code scanning and security hardening](Code-Scanning-and-Security-Hardening): the rules that keep CodeQL and secret-scanning alerts fixed
 - [Checkpoint storage: PostgreSQL, SQLite or memory](Checkpoint-Storage): where scans are saved for pause, resume and crash recovery, and how to use PostgreSQL
