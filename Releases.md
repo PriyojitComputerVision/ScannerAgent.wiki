@@ -11,7 +11,13 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.14 (latest)
+## 0.3.15 (latest)
+
+- Dependency updates: langchain 1.6, langchain-core 1.9, langgraph 1.3, langsmith 0.16.12, fastapi 0.168 and
+  others. LangSmith and LangGraph now use `meteorjson` (Trail of Bits, same license) instead of `orjson`.
+- The version lists in the repository for 0.3.14. Same features as 0.3.14.
+
+## 0.3.14
 
 **Sign-in results that say what happened** ([details](SSO-Sign-In))
 - Signed in in the sign-in window, but the scanner cannot reuse the session: a **warning**, no longer the
