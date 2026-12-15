@@ -60,9 +60,13 @@ the site's session cookie into the console's sign-in dialog (DevTools > Applicat
 
 Every session, captured or handed over, is checked on the site with in-scope GET requests only:
 
-- **Rejected:** HTTP 401/403, a redirect to the sign-in page or identity provider, or a login form that a
-  visitor without the session does not get on the same page. A login form every visitor sees (an admin login
-  in the page footer) no longer counts against you.
+- **Rejected:** a redirect to the sign-in page or identity provider, a login form that a visitor without the
+  session does not get on the same page, or HTTP 401/403 that a visitor without the session does not get. A
+  login form every visitor sees (an admin login in the page footer) no longer counts against you. Every
+  rejection names the page it came from.
+- **Not the session's fault:** a 401/403 from the site's bot protection (Vercel, Cloudflare) is reported as
+  that, with the fix (the owner bypass header, `pentest-auth bypass add`). A page that turns away everybody,
+  with or without the session, is reported as "the session made no difference there".
 - **Proven:** a page that needs sign-in opens, the page the window landed on opens with the session while a
   visitor without it is turned away, or the page shows a log out link.
 - **Accepted but not proven** (a fully public site): a **note**, not a warning. It says you did sign in,
@@ -71,3 +75,27 @@ Every session, captured or handed over, is checked on the site with in-scope GET
   Only cookie names are shown, never values.
 
 A sign-in that is waiting for you is shown as status in the console, not as an error.
+
+## Signed in, but the scanner cannot reuse the session (0.3.14)
+
+The window hands over the site's cookies only, and the scanner checks them with its own requests. When the
+window saw you signed in but those requests are still turned away, that is no longer an error or "SSO login
+failed": it is a **warning**, "Sign-in window: you signed in, but the scanner could not reuse that session
+(...)", with the page and the likely reason:
+
+- **Bot protection** lets your browser through but challenges the scanner: add the owner bypass header.
+- **The sign-in is not in a cookie.** Many GitHub / Google sign-ins through Supabase, Firebase or Auth0 keep
+  the token in browser storage and send it from JavaScript. The window notices a token-like storage entry
+  (for example `sb-<ref>-auth-token`) or the page sending an `Authorization` header to a host, and says so:
+  hand over the bearer token in the sign-in dialog (DevTools > Network, the `Authorization` header of a
+  request to the site's API). Only names and hosts are recorded, never values.
+- Otherwise the session may be tied to the browser itself; hand over the cookie or bearer token instead.
+
+`sign_in_result.window_signed_in` is `true` for this case, and the extra "Authenticated areas ... could not
+be tested" warning is left out (the warning above already says it).
+
+## Skipping the sign-in
+
+Skipping (or letting the pause time out) is your choice: it leaves one **note**, "Operator skipped the SSO
+step; only unauthenticated coverage runs", listed under Notes, not counted as a red flag, and no "could not
+be tested" warning.
