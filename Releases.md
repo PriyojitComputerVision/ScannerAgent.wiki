@@ -11,7 +11,19 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.13 (latest)
+## 0.3.14 (latest)
+
+**Sign-in results that say what happened** ([details](SSO-Sign-In))
+- Signed in in the sign-in window, but the scanner cannot reuse the session: a **warning**, no longer the
+  error "SSO login failed". It names the page and the likely reason: the site's bot protection, a sign-in
+  kept outside cookies (the window notices token-like browser-storage entries and `Authorization` headers,
+  names and hosts only; hand over the bearer token), or a session tied to the browser.
+- Every rejected session names the page it came from; a bot-protection 403 and a page that turns away every
+  visitor are no longer reported as a rejected session.
+- Skipping the sign-in (or a timeout) leaves only a **note**, not a red flag, and no "Authenticated areas ...
+  could not be tested" warning.
+
+## 0.3.13
 
 - The version lists in the repository (pyproject, README, LEGAL.md, NOTICE, third-party notices) for 0.3.12.
   Same features as 0.3.12; no code changes.

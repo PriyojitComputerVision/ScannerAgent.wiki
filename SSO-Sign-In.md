@@ -76,7 +76,7 @@ Every session, captured or handed over, is checked on the site with in-scope GET
 
 A sign-in that is waiting for you is shown as status in the console, not as an error.
 
-## Signed in, but the scanner cannot reuse the session (0.3.14)
+## Signed in, but the scanner cannot reuse the session (from 0.3.14)
 
 The window hands over the site's cookies only, and the scanner checks them with its own requests. When the
 window saw you signed in but those requests are still turned away, that is no longer an error or "SSO login
