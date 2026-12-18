@@ -27,13 +27,21 @@ and comes back to the site signed in. Only the site's own cookies are kept.
 
 ## 2. The sign-in window
 
-When the scan pauses for SSO, the server opens the login page in a browser window on your computer: the
-installed Edge or Chrome, else Playwright's Chromium, always with a fresh private profile. Sign in as usual
+When the scan pauses for SSO, the server opens the login page in a browser window on your computer, always
+with a fresh private profile. From 0.3.17 that is any browser Playwright can drive: `BROWSER_SIGN_IN_BROWSER=auto`
+tries the installed Edge, Chrome, Brave, Vivaldi, Opera and Chromium, then Playwright's own Chromium, Firefox
+and WebKit (Safari's engine); name one (`firefox`, `brave`, ...) or give the full path of a Chromium-based
+browser. (Before 0.3.17: Edge or Chrome, else Playwright's Chromium.) Sign in as usual
 (SSO, MFA, CAPTCHA). Once the site shows you signed in, its session cookies are captured, the window closes
 and the scan continues. Nothing to copy.
 
 - Needs the `browser` extra: `pip install "pentest-agent[browser]"` (and `playwright install chromium` if
-  neither Edge nor Chrome is installed). `BROWSER_SIGN_IN=true` is the default.
+  no Chromium-based browser is installed; `playwright install firefox webkit` for those two).
+  `BROWSER_SIGN_IN=true` is the default.
+- **Countdown and "Still there?"** (from 0.3.17): every page of the window, the identity provider's too, shows
+  how long the scan waits. After a minute without a click or key press, and once in the last minute, a popup
+  says what happens when the time runs out; at zero it says the scan goes on without signing in, and the
+  window closes.
 - Works for the console, MCP and A2A scans. An A2A task stays "working" while the window is open and asks
   for input only if the window could not be used.
 - Only when the server runs on your machine (loopback). Linux needs a desktop session (`DISPLAY` /
@@ -49,6 +57,22 @@ xhost -local:
 ```
 
 Never set `BROWSER_SIGN_IN_FORWARDED_DISPLAY` on a shared server: the window would open on its screen.
+
+## The sign-in dialog picks the way in (from 0.3.17)
+
+The console's sign-in dialog has three views and opens on the one that fits the site:
+
+| View | Offered when | Opens first when |
+| --- | --- | --- |
+| Browser window | the sign-in window opened | it opened |
+| User name + password | the site has a password login form | no window, and the site signs in with a password form |
+| Session or JWT | always (cookie header or bearer token) | the site's API answered 401 `WWW-Authenticate: Bearer` during recon (a window hands over cookies only), or nothing else fits |
+
+The dialog says what it detected and why; the tabs switch views. A user name and password typed there are
+filled into the site's own login form by the scanner (field names read from the form, hidden CSRF fields
+kept), held only in the encrypted in-memory vault for this scan and never logged. If the site then asks for
+a one-time code, the scan pauses once more for it. MCP and A2A never get the password view (the values would
+sit in a transcript): `get_scan.sign_in.views` lists the hand-overs that fit there.
 
 ## 3. Handing the session over by hand
 
@@ -96,6 +120,11 @@ be tested" warning is left out (the warning above already says it).
 
 ## Skipping the sign-in
 
-Skipping (or letting the pause time out) is your choice: it leaves one **note**, "Operator skipped the SSO
-step; only unauthenticated coverage runs", listed under Notes, not counted as a red flag, and no "could not
-be tested" warning.
+Skipping is your choice: it leaves one **note**, "Operator skipped the SSO step; only unauthenticated
+coverage runs", listed under Notes, not counted as a red flag, and no "could not be tested" warning.
+
+From 0.3.17 a pause **nobody answered** in time (`AUTH_INPUT_TIMEOUT_SECONDS`, 300) is no longer the same
+note: it is a **warning**, "Sign-in timed out: nobody signed in within 5:00 (a sign-in window was open and
+said so); the scan continued without signing in, ...", and `sign_in_result.timed_out` is `true`. The console
+shows a toast one minute before and when it happens. Only the server can mark a timeout: a client's answer
+cannot claim one.
