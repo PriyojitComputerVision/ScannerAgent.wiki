@@ -11,6 +11,15 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
+## 0.3.26 (next: merged, not yet on PyPI)
+
+**pip-audit reads lock files from git links, and the most severe tool findings are kept** ([details](Code-Tools-Lock-Files-and-Complexity))
+- A git link's clone and single uploaded code files now keep `uv.lock`, `poetry.lock` and the other
+  requirements-type files, so pip-audit audits their pins.
+- A tool with more than `CODE_TOOLS_MAX_FINDINGS` findings keeps the most severe ones (radon's rank D
+  results were cut before).
+- Every rank D function split into helpers; behaviour unchanged.
+
 ## 0.3.25 (latest)
 
 **A new favicon shows at once, and styled Excel and Word reports** ([details](Report-Styling-and-Fresh-Favicon))
