@@ -1,6 +1,6 @@
 # Report styling and a fresh favicon
 
-In the next release, **0.3.25**.
+From **0.3.25**.
 
 ## A changed favicon shows at once
 

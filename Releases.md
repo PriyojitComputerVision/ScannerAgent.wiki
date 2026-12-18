@@ -11,7 +11,7 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.25 (next: merged, not yet on PyPI)
+## 0.3.25 (latest)
 
 **A new favicon shows at once, and styled Excel and Word reports** ([details](Report-Styling-and-Fresh-Favicon))
 - The console and the MCP chat page add the file's version to every asset link
@@ -23,7 +23,7 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 - Word report: a bold outer border on every table, striped data tables, and About the author as a framed
   box with the photo beside the name, text and links.
 
-## 0.3.24 (latest)
+## 0.3.24
 
 **Audit log: report folders you deleted by hand, and cleaner code** ([details](Audit-Deleted-Reports-and-Code-Quality))
 - `pentest-audit acknowledge-missing --reports-dir data/reports` (and `--trail code`) records report
