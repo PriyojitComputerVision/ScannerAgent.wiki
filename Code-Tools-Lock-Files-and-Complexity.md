@@ -1,6 +1,6 @@
 # Code tools: lock files, the most severe findings, and simpler code
 
-In the next release, **0.3.26**.
+From **0.3.26**.
 
 A self-scan of ScopeGuard's own repository (scope `code`, git link) showed two problems in the code SAST
 step. Both are fixed.
