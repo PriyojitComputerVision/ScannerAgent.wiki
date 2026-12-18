@@ -11,6 +11,19 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
+## 0.3.24 (next: merged, not yet on PyPI)
+
+**Audit log: report folders you deleted by hand, and cleaner code** ([details](Audit-Deleted-Reports-and-Code-Quality))
+- `pentest-audit acknowledge-missing --reports-dir data/reports` (and `--trail code`) records report
+  folders you removed yourself in the signed audit chain, so `pentest-audit verify` passes again. A report
+  file that was changed is still reported; the command refuses a chain that does not verify or an HMAC chain
+  without its key. `--dry-run` lists what it would record.
+- Dark and light theme: a moon / sun switch in the console and the MCP chat page (top bar and sign-in
+  screen), kept in your browser; without a choice the system setting decides.
+- The PDF report keeps "About the author" and the closing note on one page.
+- Code quality: the self-scan's low findings are fixed (mypy in the chat page, two bandit notices, and every
+  rank D/E function it listed split into smaller ones); behaviour is unchanged.
+
 ## 0.3.23 (latest)
 
 **Accurate findings: only what was observed** ([details](Accurate-Findings))
