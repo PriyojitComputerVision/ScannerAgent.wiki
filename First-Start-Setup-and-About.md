@@ -32,8 +32,19 @@ Then the usual first start follows (the first admin account, the console).
 - `pentest-agent --setup` asks the questions again for an existing file and keeps its other lines.
 - `--no-setup` never asks. Without a terminal (Docker, a service) the help is printed and the server
   starts on the defaults: nothing waits for input.
-- When Playwright is missing, the start says so once, with the command:
-  `pip install "pentest-agent[playwright]"`.
+
+## The sign-in window's browser (from 0.3.20)
+
+pip cannot download a browser while it installs a package, so the first start takes care of it:
+
+- Playwright missing: the start says so once, with the command `pip install "pentest-agent[playwright]"`.
+- Playwright installed but no browser it can drive (no Edge, Chrome, Brave, Vivaldi, Opera or Chromium,
+  nothing Playwright downloaded): in a terminal it asks
+  `Download Playwright's Chromium now (about 150 MB)? y/n` and runs `python -m playwright install chromium`.
+  Without a terminal it prints that command instead. An installed Edge or Chrome needs nothing.
+- `pentest-agent --install-browsers` downloads Chromium at any time (`firefox`, `webkit`, or `all` for
+  all three). A failed download never stops the start.
+- No Docker needed: the window opens on your own desktop (Windows, macOS, a Linux desktop session).
 
 ## Extras
 

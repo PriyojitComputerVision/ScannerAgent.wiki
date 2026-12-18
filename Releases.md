@@ -11,7 +11,17 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.19 (latest)
+## 0.3.20 (latest)
+
+**The sign-in window brings its browser** ([details](First-Start-Setup-and-About))
+- Playwright installed but no browser it can drive (no Edge, Chrome, Brave, Vivaldi, Opera or Chromium,
+  nothing downloaded): the first start offers to download Playwright's Chromium.
+  `pentest-agent --install-browsers [chromium|firefox|webkit|all]` downloads them at any time; without
+  Playwright the start says how to add it (`pip install "pentest-agent[playwright]"`). No Docker needed.
+- The PyPI page opens with the same summary as the package (Groq or OpenRouter, authorized targets only),
+  a downloads badge and a short author line.
+
+## 0.3.19
 
 **A guided first start, an About page and readable error pages** ([details](First-Start-Setup-and-About))
 - First start without a settings file (a new pip install): a short guide creates `.env` (or uses or

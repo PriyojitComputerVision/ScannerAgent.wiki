@@ -1,10 +1,10 @@
 Welcome to the ScannerAgent wiki!
 
-Latest release: **0.3.19** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
+Latest release: **0.3.20** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
 
 ## Pages
 
-- [First start, the About page and the 404 / 403 pages](First-Start-Setup-and-About): the setup guide a new install gets (settings file, LLM key, scan hosts, a renamed `.env`), the extras, the About page with the author and how to help, and the error pages (from 0.3.19)
+- [First start, the About page and the 404 / 403 pages](First-Start-Setup-and-About): the setup guide a new install gets (settings file, LLM key, scan hosts, a renamed `.env`), the extras, the About page with the author and how to help, and the error pages (from 0.3.19; the browser download for the sign-in window from 0.3.20)
 - [SSO sign-in: automatic login, the sign-in window and session proof](SSO-Sign-In): sign in through a form-based identity provider automatically, or in a browser window the scan opens (console, MCP, A2A, Docker), and how the session is proven (from 0.3.12; reuse warnings and skip notes from 0.3.14; detected way in, window countdown, any browser and the timeout warning from 0.3.17; pages your account may not open no longer fail the sign-in from 0.3.18)
 - [Security frameworks: OWASP ASVS 5.0 and the crosswalk](Security-Frameworks): ASVS requirements and coverage per level, plus OWASP Top 10:2025, WSTG, Proactive Controls, cheat sheets, NIST, CIS, LLM Top 10 / AISVS per finding, SAMM and MASVS notes (from 0.3.11)
 - [PDF report and the pytest check](PDF-Report-and-Pytest-Check): the PDF report with the ScopeGuard logo, the author note in every report, and the code step's check for missing pytest tests (from 0.3.10)
