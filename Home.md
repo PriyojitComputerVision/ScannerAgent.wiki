@@ -1,10 +1,10 @@
 Welcome to the ScannerAgent wiki!
 
-Latest release: **0.3.23** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
+Latest release: **0.3.24** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
 
 ## Pages
 
-- [Audit log: deleted reports and code quality](Audit-Deleted-Reports-and-Code-Quality): record report folders you deleted by hand so `pentest-audit verify` passes again, a dark / light theme switch in the console and chat page, PDF About section and note on one page, the self-scan's low findings fixed (in the next release, **0.3.24**)
+- [Audit log: deleted reports and code quality](Audit-Deleted-Reports-and-Code-Quality): record report folders you deleted by hand so `pentest-audit verify` passes again, a dark / light theme switch in the console and chat page, PDF About section and note on one page, the self-scan's low findings fixed (from 0.3.24)
 - [Accurate findings: only what was observed](Accurate-Findings): upload forms with their real `accept` or "form not observed", WSTG-CONF-06 flags only risky HTTP methods, no unfilled JavaScript templates in the endpoint list (from 0.3.23)
 - [Excel and CSV reports, the logo and About the author](Excel-CSV-Reports-and-About): `report.xlsx` and `report.csv` next to the other reports, text-only cells, the logo in HTML / Word / PDF and the About the author section in every format (from 0.3.22)
 - [First start, the About page and the 404 / 403 pages](First-Start-Setup-and-About): the setup guide a new install gets (settings file, LLM key, scan hosts, a renamed `.env`), the extras, the About page with the author and how to help, and the error pages (from 0.3.19; the browser download for the sign-in window from 0.3.20)

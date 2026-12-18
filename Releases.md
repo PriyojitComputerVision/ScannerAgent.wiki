@@ -11,7 +11,7 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.24 (next: merged, not yet on PyPI)
+## 0.3.24 (latest)
 
 **Audit log: report folders you deleted by hand, and cleaner code** ([details](Audit-Deleted-Reports-and-Code-Quality))
 - `pentest-audit acknowledge-missing --reports-dir data/reports` (and `--trail code`) records report
@@ -24,7 +24,7 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 - Code quality: the self-scan's low findings are fixed (mypy in the chat page, two bandit notices, and every
   rank D/E function it listed split into smaller ones); behaviour is unchanged.
 
-## 0.3.23 (latest)
+## 0.3.23
 
 **Accurate findings: only what was observed** ([details](Accurate-Findings))
 - Upload forms show their real `accept` attribute, or "accept attribute not set"; a form on an error

@@ -1,6 +1,6 @@
 # Audit log: deleted reports, light theme and code quality
 
-In the next release, **0.3.24**.
+From **0.3.24**.
 
 ## Report folders you deleted by hand
 
