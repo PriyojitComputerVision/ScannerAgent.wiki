@@ -11,7 +11,11 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.20 (latest)
+## 0.3.21 (latest)
+
+- The version lists in the repository for 0.3.20. Same features as 0.3.20.
+
+## 0.3.20
 
 **The sign-in window brings its browser** ([details](First-Start-Setup-and-About))
 - Playwright installed but no browser it can drive (no Edge, Chrome, Brave, Vivaldi, Opera or Chromium,
