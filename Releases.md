@@ -11,7 +11,17 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.17 (latest)
+## 0.3.18 (latest)
+
+**A page you may not open no longer fails your sign-in** ([details](SSO-Sign-In))
+- For any site and any sign-in (SSO, a password, a handed-over session): a page that answers 401/403 with
+  the session and without it (an admin area, a members-only or paid page, another account's data) proves
+  nothing either way. When another page accepted the session you are signed in, with a note naming that
+  page; "the session made no difference there" only when every page checked turns everybody away.
+- The sign-in window reads the HTTP status of every page it opens and never takes a page that answered
+  401/403 in the window for signed in; it waits for a page your account can open.
+
+## 0.3.17
 
 **A sign-in that guides you, and says when nobody came** ([details](SSO-Sign-In))
 - The console's sign-in dialog opens on the way in that fits the site (browser window, user name +

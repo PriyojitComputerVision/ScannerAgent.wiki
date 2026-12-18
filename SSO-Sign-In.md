@@ -90,7 +90,11 @@ Every session, captured or handed over, is checked on the site with in-scope GET
   rejection names the page it came from.
 - **Not the session's fault:** a 401/403 from the site's bot protection (Vercel, Cloudflare) is reported as
   that, with the fix (the owner bypass header, `pentest-auth bypass add`). A page that turns away everybody,
-  with or without the session, is reported as "the session made no difference there".
+  with or without the session (any page your account may not open: an admin area, a members-only or paid
+  page, another account's data), proves nothing either way: from
+  0.3.18, when another page accepted the session you are signed in, with a note naming that page; "the
+  session made no difference there" only when every page checked turns everybody away. The sign-in window
+  no longer counts a page that answers 401/403 in the window itself as signed in.
 - **Proven:** a page that needs sign-in opens, the page the window landed on opens with the session while a
   visitor without it is turned away, or the page shows a log out link.
 - **Accepted but not proven** (a fully public site): a **note**, not a warning. It says you did sign in,
