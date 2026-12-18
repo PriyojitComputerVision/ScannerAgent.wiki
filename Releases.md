@@ -11,6 +11,18 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
+## 0.3.25 (next: merged, not yet on PyPI)
+
+**A new favicon shows at once, and styled Excel and Word reports** ([details](Report-Styling-and-Fresh-Favicon))
+- The console and the MCP chat page add the file's version to every asset link
+  (`/ui/favicon.png?v=<hash>`), so a changed tab icon, script or style is loaded at once instead of the
+  browser's cached copy.
+- Excel report: every cell bordered, bold navy borders on headers and the title, coloured severity badges,
+  striped rows, and the About the author box (bold green border, photo, clickable links) at the end of the
+  Summary sheet and on the About sheet.
+- Word report: a bold outer border on every table, striped data tables, and About the author as a framed
+  box with the photo beside the name, text and links.
+
 ## 0.3.24 (latest)
 
 **Audit log: report folders you deleted by hand, and cleaner code** ([details](Audit-Deleted-Reports-and-Code-Quality))
