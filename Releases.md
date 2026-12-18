@@ -19,6 +19,8 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 - HTTP methods (WSTG-CONF-06): only risky methods (PUT, DELETE, PATCH, TRACE, WebDAV, ...) are a finding;
   a correct `Allow: GET` is not.
 - Backend endpoints: unfilled JavaScript templates such as `/api/clicks?${query}` are no longer listed.
+- Sign-in window over MCP and A2A: the popup's hand-over option says "through your agent" (there is no
+  console), and a skip or hand-over picked there continues the MCP / A2A scan the same way as in the console.
 
 ## 0.3.22 (latest)
 
