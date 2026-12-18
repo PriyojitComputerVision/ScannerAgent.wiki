@@ -1,5 +1,8 @@
 # PDF report and the pytest check
 
+> From 0.3.22 every report also comes as Excel and CSV and ends with About the author:
+> [Excel and CSV reports](Excel-CSV-Reports-and-About).
+
 From **0.3.10** (`pip install -U pentest-agent`).
 
 ## PDF report

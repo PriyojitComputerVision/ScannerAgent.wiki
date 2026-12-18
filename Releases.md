@@ -11,6 +11,18 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
+## 0.3.22 (next: published when the pull request is merged)
+
+**Excel and CSV reports, the logo and About the author** ([details](Excel-CSV-Reports-and-About))
+- Every scan also writes `report.xlsx` (Summary, Findings, Sources, About sheets) and `report.csv`, with
+  text-only cells (no formulas, formula injection prevented). No new dependency.
+- The logo in the HTML report, on the Word cover and in every Word page header; an About the author
+  section at the end of every report format.
+
+**The sign-in window never covers the page** ([details](SSO-Sign-In))
+- Countdown pill at the bottom, "Still there?" popup docked in a corner with Keep signing in / Hand over
+  in the console / Skip signing in; the selected option is applied after 20 seconds.
+
 ## 0.3.21 (latest)
 
 - The version lists in the repository for 0.3.20. Same features as 0.3.20.

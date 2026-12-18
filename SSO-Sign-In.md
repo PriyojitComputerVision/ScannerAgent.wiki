@@ -42,6 +42,13 @@ and the scan continues. Nothing to copy.
   how long the scan waits. After a minute without a click or key press, and once in the last minute, a popup
   says what happens when the time runs out; at zero it says the scan goes on without signing in, and the
   window closes.
+- **Nothing covered, choose what happens** (from 0.3.22): the countdown is a small pill at the bottom that
+  fades when the pointer comes near, and the popup is docked in a bottom corner (**Move** puts it on the
+  other side), so the sign-in form is never hidden. The popup offers **Keep signing in** (selected),
+  **Hand over in the console** (the window closes, the console's sign-in dialog stays open) and **Skip
+  signing in** (the scan goes on unauthenticated, a note in the report). **Continue** applies the
+  selection; with no click the selected option is applied after 20 seconds. Only the window's own popup
+  can send the choice back; a script on the page cannot.
 - Works for the console, MCP and A2A scans. An A2A task stays "working" while the window is open and asks
   for input only if the window could not be used.
 - Only when the server runs on your machine (loopback). Linux needs a desktop session (`DISPLAY` /
