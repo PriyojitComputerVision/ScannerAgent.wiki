@@ -11,7 +11,21 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.16 (latest)
+## 0.3.17 (latest)
+
+**A sign-in that guides you, and says when nobody came** ([details](SSO-Sign-In))
+- The console's sign-in dialog opens on the way in that fits the site (browser window, user name +
+  password, session or JWT) and says why; the token view comes first when the site's API asks for a bearer
+  token. A typed user name and password go into the site's own login form; a one-time code afterwards is
+  asked for next. Not offered over MCP / A2A (`get_scan.sign_in.views` lists the hand-overs there).
+- The sign-in window counts down on every page and shows a "Still there?" popup after a minute without a
+  click or key press, and in the last minute.
+- A pause nobody answered in time is a **warning** "Sign-in timed out" (`sign_in_result.timed_out`); a skip
+  you choose stays a note.
+- The window opens in any browser Playwright can drive: installed Edge, Chrome, Brave, Vivaldi, Opera or
+  Chromium, else Playwright's Chromium, Firefox or WebKit (`BROWSER_SIGN_IN_BROWSER`).
+
+## 0.3.16
 
 - The version lists in the repository for 0.3.15. Same features as 0.3.15.
 
