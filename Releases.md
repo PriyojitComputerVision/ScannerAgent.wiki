@@ -11,7 +11,11 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.15 (latest)
+## 0.3.16 (latest)
+
+- The version lists in the repository for 0.3.15. Same features as 0.3.15.
+
+## 0.3.15
 
 - Dependency updates: langchain 1.6, langchain-core 1.9, langgraph 1.3, langsmith 0.16.12, fastapi 0.168 and
   others. LangSmith and LangGraph now use `meteorjson` (Trail of Bits, same license) instead of `orjson`.

@@ -1,6 +1,6 @@
 Welcome to the ScannerAgent wiki!
 
-Latest release: **0.3.15** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
+Latest release: **0.3.16** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
 
 ## Pages
 
