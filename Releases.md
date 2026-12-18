@@ -11,7 +11,16 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.22 (next: published when the pull request is merged)
+## 0.3.23 (next: published when the pull request is merged)
+
+**Accurate findings: only what was observed** ([details](Accurate-Findings))
+- Upload forms show their real `accept` attribute, or "accept attribute not set"; a form on an error
+  page (e.g. 403) is "form not observed" and is never probed. No more guessed `accept=*`.
+- HTTP methods (WSTG-CONF-06): only risky methods (PUT, DELETE, PATCH, TRACE, WebDAV, ...) are a finding;
+  a correct `Allow: GET` is not.
+- Backend endpoints: unfilled JavaScript templates such as `/api/clicks?${query}` are no longer listed.
+
+## 0.3.22 (latest)
 
 **Excel and CSV reports, the logo and About the author** ([details](Excel-CSV-Reports-and-About))
 - Every scan also writes `report.xlsx` (Summary, Findings, Sources, About sheets) and `report.csv`, with
@@ -23,7 +32,7 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 - Countdown pill at the bottom, "Still there?" popup docked in a corner with Keep signing in / Hand over
   in the console / Skip signing in; the selected option is applied after 20 seconds.
 
-## 0.3.21 (latest)
+## 0.3.21
 
 - The version lists in the repository for 0.3.20. Same features as 0.3.20.
 

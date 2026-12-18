@@ -1,9 +1,10 @@
 Welcome to the ScannerAgent wiki!
 
-Latest release: **0.3.21** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
+Latest release: **0.3.22** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
 
 ## Pages
 
+- [Accurate findings: only what was observed](Accurate-Findings): upload forms with their real `accept` or "form not observed", WSTG-CONF-06 flags only risky HTTP methods, no unfilled JavaScript templates in the endpoint list (from 0.3.23)
 - [Excel and CSV reports, the logo and About the author](Excel-CSV-Reports-and-About): `report.xlsx` and `report.csv` next to the other reports, text-only cells, the logo in HTML / Word / PDF and the About the author section in every format (from 0.3.22)
 - [First start, the About page and the 404 / 403 pages](First-Start-Setup-and-About): the setup guide a new install gets (settings file, LLM key, scan hosts, a renamed `.env`), the extras, the About page with the author and how to help, and the error pages (from 0.3.19; the browser download for the sign-in window from 0.3.20)
 - [SSO sign-in: automatic login, the sign-in window and session proof](SSO-Sign-In): sign in through a form-based identity provider automatically, or in a browser window the scan opens (console, MCP, A2A, Docker), and how the session is proven (from 0.3.12; reuse warnings and skip notes from 0.3.14; detected way in, window countdown, any browser and the timeout warning from 0.3.17; a popup that never covers the page, with keep / console / skip, from 0.3.22; pages your account may not open no longer fail the sign-in from 0.3.18)

@@ -1,6 +1,6 @@
 # Excel and CSV reports, the logo and About the author
 
-In the next release, **0.3.22**, published to PyPI when the pull request is merged (`pip install -U pentest-agent`).
+From **0.3.22** (`pip install -U pentest-agent`).
 
 ## Seven report files per scan
 
