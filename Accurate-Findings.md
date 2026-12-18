@@ -1,6 +1,6 @@
 # Accurate findings: only what was observed
 
-In the next release, **0.3.23**, published to PyPI when the pull request is merged (`pip install -U pentest-agent`).
+From **0.3.23** (`pip install -U pentest-agent`).
 
 A finding must say what the scanner saw, not what it guessed. Three checks were tightened.
 

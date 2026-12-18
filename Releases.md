@@ -11,7 +11,7 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.23 (next: published when the pull request is merged)
+## 0.3.23 (latest)
 
 **Accurate findings: only what was observed** ([details](Accurate-Findings))
 - Upload forms show their real `accept` attribute, or "accept attribute not set"; a form on an error
@@ -22,7 +22,7 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 - Sign-in window over MCP and A2A: the popup's hand-over option says "through your agent" (there is no
   console), and a skip or hand-over picked there continues the MCP / A2A scan the same way as in the console.
 
-## 0.3.22 (latest)
+## 0.3.22
 
 **Excel and CSV reports, the logo and About the author** ([details](Excel-CSV-Reports-and-About))
 - Every scan also writes `report.xlsx` (Summary, Findings, Sources, About sheets) and `report.csv`, with
