@@ -11,7 +11,20 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.18 (latest)
+## 0.3.19 (latest)
+
+**A guided first start, an About page and readable error pages** ([details](First-Start-Setup-and-About))
+- First start without a settings file (a new pip install): a short guide creates `.env` (or uses or
+  renames another file), asks the LLM provider and key (hidden) and the hosts agents may scan.
+  `--env-file NAME` / `SCOPEGUARD_ENV_FILE` for a renamed `.env`, `--setup` to ask again, `--no-setup` to
+  never ask; without a terminal it prints the help and starts on the defaults.
+- About page in the console and the MCP chat page: the author, his website and GitHub, help wanted, where
+  to get help and how to get in touch. The favicon, chat page icon and PDF logo are the author's photo.
+- 404 and 403 pages for browsers (console and chat page); APIs keep their JSON errors.
+- New extras `pentest-agent[playwright]` (same as `[browser]`) and `pentest-agent[all]`; PyPI links to the
+  author's website, GitHub and this wiki.
+
+## 0.3.18
 
 **A page you may not open no longer fails your sign-in** ([details](SSO-Sign-In))
 - For any site and any sign-in (SSO, a password, a handed-over session): a page that answers 401/403 with
