@@ -1,6 +1,6 @@
 # Faster Docker starts and releases, and a smaller image
 
-In the next release, **0.3.27**.
+From **0.3.27**.
 
 ## pytest runs once, when the image is built
 
