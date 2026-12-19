@@ -1,10 +1,10 @@
 Welcome to the ScannerAgent wiki!
 
-Latest release: **0.3.28** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
+Latest release: **0.3.30** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
 
 ## Pages
 
-- [New version notice](New-Version-Notice): a framed box in the terminal when PyPI has a newer release, with the Python versions it runs on; once a day, anonymous, silent offline; MCP `scan_policy.version` (in the next release, 0.3.29)
+- [New version notice](New-Version-Notice): a framed box in the terminal when PyPI has a newer release, with the Python versions it runs on; once a day, anonymous, silent offline; MCP `scan_policy.version` (from 0.3.29)
 - [Releases wait for the Docker image](Release-After-Docker-Image): main runs Tests, then the Docker image, then PyPI; in-image tests skip repo-only files; a version bump keeps the build cache (from 0.3.28)
 - [Faster Docker starts and releases](Faster-Docker-and-Releases): pytest once at image build, a quick health check, a smaller image, five release jobs instead of about sixteen (from 0.3.27)
 - [Code tools: lock files and the most severe findings](Code-Tools-Lock-Files-and-Complexity): pip-audit reads lock files from git links and code files, the per-tool cap keeps the most severe findings, no rank D function left (from 0.3.26)

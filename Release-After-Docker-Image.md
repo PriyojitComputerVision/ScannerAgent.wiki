@@ -22,7 +22,7 @@ nothing.
 
 ## Only code on main
 
-In the next release, **0.3.30**.
+From **0.3.30**.
 
 The first job, **Code is on main**, checks that the commit is on `main` before anything else runs. A
 **Run workflow** started on another branch, or a GitHub release whose tag points at a commit outside

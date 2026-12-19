@@ -1,6 +1,6 @@
 # New version notice
 
-In the next release, **0.3.29**.
+From **0.3.29**.
 
 When a newer ScopeGuard release is on PyPI, the commands say so in the terminal:
 

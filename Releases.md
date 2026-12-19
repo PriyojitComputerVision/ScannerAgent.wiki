@@ -12,20 +12,20 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.30 (next: not yet merged)
+## 0.3.30 (latest)
 
 **Only code on main is released** ([details](Release-After-Docker-Image#only-code-on-main))
 - A new first job, "Code is on main", stops the release chain for a Run workflow on another branch or a release tag on a commit outside `main`, before any test, image build or upload.
 - Every job checks out the event's own commit, never one passed between jobs (fixes the CodeQL alert actions/cache-poisoning/poisonable-step).
 
-## 0.3.29 (next: not yet merged)
+## 0.3.29
 
 **New version notice in the terminal** ([details](New-Version-Notice))
 - `pentest-agent`, `scopeguard-demo`, `scopeguard` and `scopeguard-mcp` show a framed box when PyPI has a newer release: the new version, the Python versions it runs on and `pip install -U pentest-agent`.
 - One anonymous request to PyPI at most once a day, cached; silent when offline or blocked; off with `UPDATE_CHECK=false`, and in CI and Docker.
 - MCP agents (and the agent skill) read it in `scan_policy.version`. The browser console does not show it.
 
-## 0.3.28 (latest)
+## 0.3.28
 
 **Releases wait for the Docker image** ([details](Release-After-Docker-Image))
 - `main` runs Tests, then the Docker image, then Publish to PyPI; each starts only after the previous one passed.
