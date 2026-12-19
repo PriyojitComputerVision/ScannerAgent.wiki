@@ -1,8 +1,9 @@
 # Releases
 
 ScopeGuard is published on PyPI as [`pentest-agent`](https://pypi.org/project/pentest-agent/).
-Every release is a GitHub release `vX.Y.Z` on `main`; publishing it runs the tests, the
-`scopeguard --simulate` self-test on Python 3.12, 3.13 and 3.14, and uploads to PyPI.
+Every release is a GitHub release `vX.Y.Z` on `main`. A merge runs the tests, then builds and starts
+the Docker image, then publishes: the wheel's `scopeguard --simulate` self-test on Python 3.12, 3.13 and
+3.14, and the upload to PyPI.
 
 ```bash
 pip install -U pentest-agent        # Python 3.12, 3.13 or 3.14
@@ -10,6 +11,14 @@ scopeguard-pycheck                  # is this Python supported?
 ```
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
+
+## 0.3.28 (next: merged, not yet on PyPI)
+
+**Releases wait for the Docker image** ([details](Release-After-Docker-Image))
+- `main` runs Tests, then the Docker image, then Publish to PyPI; each starts only after the previous one passed.
+- Tests that read files outside the image (`docs/`, `chatbots/`, `Dockerfile`, `.github/`) are skipped inside it.
+- A version bump keeps the cached dependency and Chromium layers.
+- The agent skill covers lock files from every code source, the most severe findings kept per tool and `# noqa` codes.
 
 ## 0.3.27 (latest)
 

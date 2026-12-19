@@ -26,7 +26,8 @@ system packages) are cached across builds, and a README edit no longer reinstall
 The **Docker image** workflow runs on pull requests that change the `Dockerfile`, `docker/`,
 `pyproject.toml` or `uv.lock` (and by hand from the Actions tab): it builds the image with its tests
 inside, starts it once without an LLM and waits until it is healthy. Its layers are kept in the GitHub
-Actions cache. Other pull requests and releases get no extra check.
+Actions cache. From 0.3.28 it also runs on `main` after every merge, and the release waits for it
+([Releases wait for the Docker image](Release-After-Docker-Image)).
 
 ## A quick health check
 
