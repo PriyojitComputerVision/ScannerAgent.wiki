@@ -4,19 +4,20 @@ From **0.3.28**.
 
 ## Tests, then the Docker image, then PyPI
 
-A merge into `main` now runs three workflows one after the other. Each starts only when the one before
-it passed for that merge:
+A merge into `main` runs one workflow, **Publish to PyPI**, whose jobs call the Tests and Docker image
+workflows and then release. Each step starts only when the one before it passed for that merge, and all
+of them, PyPI included, are listed on the merge commit from the start:
 
-| Order | Workflow | What it checks |
+| Order | Step | What it checks |
 |---|---|---|
 | 1 | **Tests** | ruff, the full pytest suite and `scopeguard --simulate` on Python 3.12, 3.13 and 3.14, the MCP chatbot's tests, PostgreSQL, the golden dataset |
 | 2 | **Docker image** | builds the image (pytest runs inside it), starts it and waits until it is healthy |
 | 3 | **Publish to PyPI** | version, wheel and sdist, the wheel's self-test on 3.12, 3.13 and 3.14, upload, tag and GitHub release |
 
 A failed step stops the chain, so no version reaches PyPI without passed tests and a working image.
-All three appear on the merge commit's checks (the tick next to the commit) and in the Actions tab.
-A manual **Run workflow** or a hand-made GitHub release needs passed Tests and Docker image runs for
-that commit. Merges that change only workflows, docs or tests run Tests and the Docker image but publish
+The jobs appear as "Publish to PyPI / Tests / ...", "Publish to PyPI / Docker image / ..." and so on in
+the merge commit's checks (the tick next to the commit) and in the Actions tab. A manual **Run workflow**
+or a hand-made GitHub release runs the same chain. Merges that change only workflows, docs or tests run Tests and the Docker image but publish
 nothing.
 
 ## Tests inside the image
