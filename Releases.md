@@ -12,6 +12,12 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
+## 0.3.30 (next: not yet merged)
+
+**Only code on main is released** ([details](Release-After-Docker-Image#only-code-on-main))
+- A new first job, "Code is on main", stops the release chain for a Run workflow on another branch or a release tag on a commit outside `main`, before any test, image build or upload.
+- Every job checks out the event's own commit, never one passed between jobs (fixes the CodeQL alert actions/cache-poisoning/poisonable-step).
+
 ## 0.3.29 (next: not yet merged)
 
 **New version notice in the terminal** ([details](New-Version-Notice))

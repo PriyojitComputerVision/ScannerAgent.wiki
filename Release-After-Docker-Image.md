@@ -20,6 +20,16 @@ the merge commit's checks (the tick next to the commit) and in the Actions tab. 
 or a hand-made GitHub release runs the same chain. Merges that change only workflows, docs or tests run Tests and the Docker image but publish
 nothing.
 
+## Only code on main
+
+In the next release, **0.3.30**.
+
+The first job, **Code is on main**, checks that the commit is on `main` before anything else runs. A
+**Run workflow** started on another branch, or a GitHub release whose tag points at a commit outside
+`main`, stops there: no tests, image build or upload run its code. The check reads git history only and
+checks none of the commit's files out. Every later job checks out the event's own commit, never one
+handed over by another job (GitHub code scanning: actions/cache-poisoning/poisonable-step).
+
 ## Tests inside the image
 
 The image holds `src/`, `tests/`, `scripts/`, `prompts/`, the k8s manifests and the golden dataset, not
