@@ -12,7 +12,7 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.28 (next: merged, not yet on PyPI)
+## 0.3.28 (latest)
 
 **Releases wait for the Docker image** ([details](Release-After-Docker-Image))
 - `main` runs Tests, then the Docker image, then Publish to PyPI; each starts only after the previous one passed.
@@ -20,7 +20,7 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 - A version bump keeps the cached dependency and Chromium layers.
 - The agent skill covers lock files from every code source, the most severe findings kept per tool and `# noqa` codes.
 
-## 0.3.27 (latest)
+## 0.3.27
 
 **Faster Docker starts, a smaller image and fewer release checks** ([details](Faster-Docker-and-Releases))
 - The Docker image runs pytest once at build time and skips it on every start with the same code.

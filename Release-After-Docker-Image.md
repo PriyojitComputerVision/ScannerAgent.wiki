@@ -1,6 +1,6 @@
 # Releases wait for the Docker image
 
-In the next release, **0.3.28**.
+From **0.3.28**.
 
 ## Tests, then the Docker image, then PyPI
 

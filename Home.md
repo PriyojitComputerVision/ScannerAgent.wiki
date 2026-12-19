@@ -1,10 +1,10 @@
 Welcome to the ScannerAgent wiki!
 
-Latest release: **0.3.27** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
+Latest release: **0.3.28** (`pip install -U pentest-agent`). What changed: [Releases](Releases).
 
 ## Pages
 
-- [Releases wait for the Docker image](Release-After-Docker-Image): main runs Tests, then the Docker image, then PyPI; in-image tests skip repo-only files; a version bump keeps the build cache (in the next release, 0.3.28)
+- [Releases wait for the Docker image](Release-After-Docker-Image): main runs Tests, then the Docker image, then PyPI; in-image tests skip repo-only files; a version bump keeps the build cache (from 0.3.28)
 - [Faster Docker starts and releases](Faster-Docker-and-Releases): pytest once at image build, a quick health check, a smaller image, five release jobs instead of about sixteen (from 0.3.27)
 - [Code tools: lock files and the most severe findings](Code-Tools-Lock-Files-and-Complexity): pip-audit reads lock files from git links and code files, the per-tool cap keeps the most severe findings, no rank D function left (from 0.3.26)
 - [Report styling and a fresh favicon](Report-Styling-and-Fresh-Favicon): asset links carry the file's version so a new tab icon shows at once, bordered and coloured Excel and Word reports with the About the author box and photo (from 0.3.25)
