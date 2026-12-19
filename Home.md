@@ -4,6 +4,7 @@ Latest release: **0.3.26** (`pip install -U pentest-agent`). What changed: [Rele
 
 ## Pages
 
+- [Faster Docker starts and releases](Faster-Docker-and-Releases): pytest once at image build, a quick health check, a smaller image, five release jobs instead of about sixteen (in the next release, 0.3.27)
 - [Code tools: lock files and the most severe findings](Code-Tools-Lock-Files-and-Complexity): pip-audit reads lock files from git links and code files, the per-tool cap keeps the most severe findings, no rank D function left (from 0.3.26)
 - [Report styling and a fresh favicon](Report-Styling-and-Fresh-Favicon): asset links carry the file's version so a new tab icon shows at once, bordered and coloured Excel and Word reports with the About the author box and photo (from 0.3.25)
 - [Audit log: deleted reports and code quality](Audit-Deleted-Reports-and-Code-Quality): record report folders you deleted by hand so `pentest-audit verify` passes again, a dark / light theme switch in the console and chat page, PDF About section and note on one page, the self-scan's low findings fixed (from 0.3.24)

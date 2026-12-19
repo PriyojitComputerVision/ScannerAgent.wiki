@@ -11,6 +11,15 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
+## 0.3.27 (next: merged, not yet on PyPI)
+
+**Faster Docker starts, a smaller image and fewer release checks** ([details](Faster-Docker-and-Releases))
+- The Docker image runs pytest once at build time and skips it on every start with the same code.
+- The health check probes every 5 s while the container starts.
+- The final image has no tests, pytest or uv download cache.
+- A release runs the test suite once (after the Tests workflow) and has five jobs instead of about sixteen.
+- `IO_COUNTERS` and `showPage` keep their names with a `# noqa` reason.
+
 ## 0.3.26 (latest)
 
 **pip-audit reads lock files from git links, and the most severe tool findings are kept** ([details](Code-Tools-Lock-Files-and-Complexity))
