@@ -4,6 +4,7 @@ Latest release: **0.3.30** (`pip install -U pentest-agent`). What changed: [Rele
 
 ## Pages
 
+- [Benchmarks](Benchmark): ScopeGuard against Bandit, Bearer, Semgrep and OWASP ZAP on OWASP BenchmarkPython and two website targets; scorecard, Excel workbook, runs in Docker; no finding caps (in the next release, 0.3.31)
 - [New version notice](New-Version-Notice): a framed box in the terminal when PyPI has a newer release, with the Python versions it runs on; once a day, anonymous, silent offline; MCP `scan_policy.version` (from 0.3.29)
 - [Releases wait for the Docker image](Release-After-Docker-Image): main runs Tests, then the Docker image, then PyPI; in-image tests skip repo-only files; a version bump keeps the build cache (from 0.3.28)
 - [Faster Docker starts and releases](Faster-Docker-and-Releases): pytest once at image build, a quick health check, a smaller image, five release jobs instead of about sixteen (from 0.3.27)

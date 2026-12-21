@@ -12,6 +12,13 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
+## 0.3.31 (next: not yet merged)
+
+**Benchmarks, and no finding caps** ([details](Benchmark))
+- `scripts/benchmark.py` scores ScopeGuard on OWASP BenchmarkPython (1230 test cases) and on two website targets, and ranks it against Bandit, Bearer, Semgrep and OWASP ZAP. The results are written as a scorecard and an Excel workbook, run on this machine or entirely in Docker; `pytest --benchmark` runs the code benchmark as a test.
+- Code (SAST): ScopeGuard is first, with a score of 24.6%, against Bandit 16.5%, Bearer 10.9% and Semgrep `p/python` 4.6%.
+- No finding caps in the code step or the website JavaScript check. The benchmark showed the 150-per-tool cap dropping every low-severity weak-random hit.
+
 ## 0.3.30 (latest)
 
 **Only code on main is released** ([details](Release-After-Docker-Image#only-code-on-main))
