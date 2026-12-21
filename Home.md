@@ -4,6 +4,7 @@ Latest release: **0.3.30** (`pip install -U pentest-agent`). What changed: [Rele
 
 ## Pages
 
+- [OpenRouter model switching](OpenRouter-Model-Switching): the next model of `OPENROUTER_FALLBACK_MODELS` takes over when one fails upstream, for the console, MCP and A2A; planner accepts plain JSON (Pydantic v2) (in the next release, 0.3.31)
 - [Benchmarks](Benchmark): ScopeGuard against Bandit, Bearer, Semgrep and OWASP ZAP on OWASP BenchmarkPython and two website targets; scorecard, Excel workbook, runs in Docker; no finding caps (in the next release, 0.3.31)
 - [New version notice](New-Version-Notice): a framed box in the terminal when PyPI has a newer release, with the Python versions it runs on; once a day, anonymous, silent offline; MCP `scan_policy.version` (from 0.3.29)
 - [Releases wait for the Docker image](Release-After-Docker-Image): main runs Tests, then the Docker image, then PyPI; in-image tests skip repo-only files; a version bump keeps the build cache (from 0.3.28)

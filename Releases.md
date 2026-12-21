@@ -19,6 +19,11 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 - Code (SAST): ScopeGuard is first, with a score of 24.6%, against Bandit 16.5%, Bearer 10.9% and Semgrep `p/python` 4.6%.
 - No finding caps in the code step or the website JavaScript check. The benchmark showed the 150-per-tool cap dropping every low-severity weak-random hit.
 
+**Automatic OpenRouter model switching** ([details](OpenRouter-Model-Switching))
+- `OPENROUTER_FALLBACK_MODELS` (each optionally `model=max_tokens`): when the main model fails on the provider's side, the same request goes to the next model, for every LLM step and every entry point (console, MCP, A2A); `scan_policy.llm.fallback_models` lists the chain.
+- The probe planner also accepts a plain JSON answer, validated by Pydantic v2, so models without structured output still plan; a blank `query_parameter` no longer refuses the whole plan.
+- The log shows the upstream provider's full error (it was cut at 200 characters).
+
 ## 0.3.30 (latest)
 
 **Only code on main is released** ([details](Release-After-Docker-Image#only-code-on-main))
