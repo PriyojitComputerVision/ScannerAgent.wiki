@@ -18,6 +18,9 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 - `scripts/benchmark.py` scores ScopeGuard on OWASP BenchmarkPython (1230 test cases) and on two website targets, and ranks it against Bandit, Bearer, Semgrep and OWASP ZAP. The results are written as a scorecard and an Excel workbook, run on this machine or entirely in Docker; `pytest --benchmark` runs the code benchmark as a test.
 - Code (SAST): ScopeGuard is first, with a score of 24.6%, against Bandit 16.5%, Bearer 10.9% and Semgrep `p/python` 4.6%.
 - No finding caps in the code step or the website JavaScript check. The benchmark showed the 150-per-tool cap dropping every low-severity weak-random hit.
+- Websites: ScopeGuard finds 14 / 14 planted issues on the built-in app, with or without the LLM; ZAP baseline finds 4.
+- Probes now reach their pages when the target URL has a path (they went under it, e.g. `/benchmark/Index.html/benchmark/...`).
+- Word reports with thousands of findings are written in linear time (8000 findings: about 2 minutes instead of 10).
 
 **Automatic OpenRouter model switching** ([details](OpenRouter-Model-Switching))
 - `OPENROUTER_FALLBACK_MODELS` (each optionally `model=max_tokens`): when the main model fails on the provider's side, the same request goes to the next model, for every LLM step and every entry point (console, MCP, A2A); `scan_policy.llm.fallback_models` lists the chain.
