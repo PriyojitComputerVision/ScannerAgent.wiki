@@ -36,16 +36,21 @@ The published results that ship with the suite (Bandit 1.8.6, Bearer 1.51.1) are
 
 ## Website (DAST)
 
-The built-in vulnerable app has 14 planted issues. ScopeGuard's whole pipeline scanned it in Docker, once without and once with the LLM. A planted issue counts as found when a finding on its page carries one of its CWEs; for a missing header, the finding must name it. The same rule applies to every tool.
+The built-in vulnerable app has 14 planted issues. A planted issue counts as found when a finding on its page carries one of its CWEs; for a missing header, the finding must name it. The same rule applies to every tool.
 
-| Tool | Planted issues found | Findings | LLM calls | Time |
-|---|---|---|---|---|
-| ScopeGuard 0.3.31, no LLM | **14 / 14** | 94 | 0 | 15.7 s |
-| ScopeGuard 0.3.31, with LLM | **14 / 14** | 94 | 2 | 18.2 s |
+| Position | Tool | Planted issues found | Findings | LLM calls | Time |
+|---|---|---|---|---|---|
+| 1 | ScopeGuard 0.3.31, no LLM | **14 / 14** | 94 | 0 | 16 s |
+| 1 | ScopeGuard 0.3.31, with LLM (Groq `openai/gpt-oss-20b`, LLM probe plan used) | **14 / 14** | 93 | 5 | 238 s |
+| 1 | ScopeGuard 0.3.31, with LLM (OpenRouter free model; its probe plan fell back) | **14 / 14** | 94 | 2 | 18 s |
+| 4 | OWASP ZAP baseline | 4 / 14 | 52 | - | 88 s |
 
-Both modes find every planted issue, so the deterministic, no-LLM mode is complete on its own. In this run the LLM's probe plan was not used: the run logged a fallback to the built-in plan.
+- **Recall:** ScopeGuard finds every planted issue in every mode, 3.5× the recall of ZAP's baseline scan.
+- **ZAP's baseline is passive.** It missed the injection issues (XSS, SQL injection, open redirect, path traversal), the exposed `.env` file, CORS, the password form over HTTP, DOM XSS, the AWS key in JavaScript and TRACE.
+- **The LLM is optional.** The no-LLM mode already reaches full recall. With Groq, the LLM wrote its own probe plan and found the same 14 issues.
+- **The free OpenRouter model failed safely.** It refused structured output, so ScopeGuard used its built-in plan.
 
-OWASP ZAP (baseline and full scan) on the same app, and every tool on the BenchmarkPython web app, are being added. ScopeGuard sends only GET / HEAD / OPTIONS / TRACE by design, and every BenchmarkPython test case is a POST form, so its recall there will be low next to ZAP's active scan.
+Still to come: ZAP's full (active) scan of the same app, and every tool on the BenchmarkPython web app. ScopeGuard sends only GET / HEAD / OPTIONS / TRACE by design, and every BenchmarkPython test case is a POST form, so its recall there will be low next to ZAP's active scan.
 
 ## No finding caps
 
