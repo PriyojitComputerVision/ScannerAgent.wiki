@@ -12,11 +12,11 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.33 (next: not yet merged)
+## 0.3.33 (latest)
 
 **MCP names every report file.** The MCP server's instructions to agents now say that `report_files` holds HTML, PDF, DOCX (Word), XLSX (Excel) and CSV links for the user, not only HTML and DOCX, so assistants offer every format. `get_report` (md and json for agents) names all five when it refuses another format. No change to scans or reports.
 
-## 0.3.32 (latest)
+## 0.3.32
 
 **PDF reports without reportlab and Pillow** ([details](PDF-Without-Pillow)). The PDF report is now written by ScopeGuard's own PDF writer, which uses only the Python standard library (`scopeguard/pdf_writer.py`).
 
