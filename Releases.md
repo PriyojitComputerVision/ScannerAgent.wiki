@@ -14,10 +14,15 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 
 ## 0.3.32 (latest)
 
-**PDF reports without Pillow** ([details](PDF-Without-Pillow))
-- The PDF report is written by ScopeGuard's own PDF writer (standard library only), so `reportlab` and `Pillow` are no longer installed. Pillow had an advisory with no fixed version (GHSA-rr9w-vmjp-9cg9, ImageMath divide by -1), pulled in only through reportlab.
-- Same layout, links and logo as before; a report with 8000 findings takes about 17 seconds instead of about 80.
-- The standard-library `scopeguard` command now always writes the PDF too.
+**PDF reports without reportlab and Pillow** ([details](PDF-Without-Pillow)). The PDF report is now written by ScopeGuard's own PDF writer, which uses only the Python standard library (`scopeguard/pdf_writer.py`).
+
+- `reportlab` and `Pillow` are no longer dependencies. reportlab imported Pillow on every import, and Pillow had an advisory with no fixed version ([GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)). Dependabot alert #1 is now closed as fixed.
+- The report looks the same: cover with the logo, severity strip, tables, severity badges, `[Sn]` citation links, a header and "Page X of Y", and About the author.
+- Large reports are about 5 times faster: 8000 findings take about 17 seconds instead of about 80.
+- The standard-library `scopeguard` command now always writes `report.pdf`.
+- Runtime packages: 123 instead of 125. Adobe's notice for the core-font widths is in `THIRD_PARTY_NOTICES.md`.
+
+Upgrade: `pip install -U pentest-agent` (Python 3.12, 3.13 and 3.14). [GitHub release](https://github.com/PriyojitComputerVision/ScannerAgent/releases/tag/v0.3.32)
 
 ## 0.3.31
 
