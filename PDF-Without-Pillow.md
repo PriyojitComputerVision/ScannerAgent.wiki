@@ -1,6 +1,6 @@
 # PDF reports without Pillow
 
-In the next release, **0.3.32**.
+From **0.3.32**.
 
 ## Why
 

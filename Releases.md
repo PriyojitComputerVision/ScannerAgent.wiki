@@ -12,14 +12,14 @@ scopeguard-pycheck                  # is this Python supported?
 
 Full notes for every version: [GitHub releases](https://github.com/PriyojitComputerVision/ScannerAgent/releases).
 
-## 0.3.32 (next: not yet merged)
+## 0.3.32 (latest)
 
 **PDF reports without Pillow** ([details](PDF-Without-Pillow))
 - The PDF report is written by ScopeGuard's own PDF writer (standard library only), so `reportlab` and `Pillow` are no longer installed. Pillow had an advisory with no fixed version (GHSA-rr9w-vmjp-9cg9, ImageMath divide by -1), pulled in only through reportlab.
 - Same layout, links and logo as before; a report with 8000 findings takes about 17 seconds instead of about 80.
 - The standard-library `scopeguard` command now always writes the PDF too.
 
-## 0.3.31 (latest)
+## 0.3.31
 
 **Benchmarks, and no finding caps** ([details](Benchmark))
 - `scripts/benchmark.py` scores ScopeGuard on OWASP BenchmarkPython (1230 test cases) and on two website targets, and ranks it against Bandit, Bearer, Semgrep and OWASP ZAP. The results are written as a scorecard and an Excel workbook, run on this machine or entirely in Docker; `pytest --benchmark` runs the code benchmark as a test.
