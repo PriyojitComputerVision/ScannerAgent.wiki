@@ -14,7 +14,12 @@ Full notes for every version: [GitHub releases](https://github.com/PriyojitCompu
 
 ## 0.3.33 (latest)
 
-**MCP names every report file.** The MCP server's instructions to agents now say that `report_files` holds HTML, PDF, DOCX (Word), XLSX (Excel) and CSV links for the user, not only HTML and DOCX, so assistants offer every format. `get_report` (md and json for agents) names all five when it refuses another format. No change to scans or reports.
+**MCP names every report file.** The MCP server's instructions to agents now say that `report_files` holds HTML, PDF, DOCX (Word), XLSX (Excel) and CSV links for the user. Before, they named only HTML and DOCX, so assistants offered only those two.
+
+- `get_report` serves md and json to agents; when an agent asks for another format, the refusal now names all five files meant for people (`html/pdf/docx/xlsx/csv are for people; their paths are in the scan result`).
+- No change to scans, reports, tools or A2A.
+
+Upgrade: `pip install -U pentest-agent` (Python 3.12, 3.13 and 3.14). [GitHub release](https://github.com/PriyojitComputerVision/ScannerAgent/releases/tag/v0.3.33)
 
 ## 0.3.32
 
