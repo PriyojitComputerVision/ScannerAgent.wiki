@@ -1,6 +1,6 @@
 # Benchmarks
 
-In the next release, **0.3.31**.
+From **0.3.31**.
 
 `scripts/benchmark.py` scores ScopeGuard on suites whose answers are known, and ranks it against other tools that ran on the same files and the same websites. Each run writes:
 

@@ -1,6 +1,6 @@
 # OpenRouter model switching
 
-In the next release, **0.3.31**.
+From **0.3.31**.
 
 When the OpenRouter model you chose fails on the provider's side, ScopeGuard sends the same request to the next model on your list. It does this by itself, for every LLM step (the probe planner, summaries and the golden judge) and for every entry point (the console, MCP and A2A).
 
